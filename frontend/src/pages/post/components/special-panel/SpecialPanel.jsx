@@ -1,18 +1,16 @@
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router';
-import styled from 'styled-components';
-import { Icon } from '../../../../components/';
-import { useServerRequest } from '../../../../hooks';
+import { useNavigate } from 'react-router-dom';
 import { CLOSE_MODAL, openModal, removePostAsync } from '../../../../actions';
+import { Icon } from '../../../../components';
 import { checkAccess } from '../../../../utils';
-import { ROLE } from '../../../../constants';
 import { selectUserRole } from '../../../../selectors';
+import { ROLE } from '../../../../constants';
+import styled from 'styled-components';
 
 const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
-	const requestServer = useServerRequest();
 	const userRole = useSelector(selectUserRole);
 
 	const onPostRemove = (id) => {
@@ -20,7 +18,7 @@ const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 			openModal({
 				text: 'Удалить статью?',
 				onConfirm: () => {
-					dispatch(removePostAsync(requestServer, id)).then(() => {
+					dispatch(removePostAsync(id)).then(() => {
 						navigate('/');
 					});
 					dispatch(CLOSE_MODAL);

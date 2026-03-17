@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import styled from 'styled-components';
-import { useServerRequest } from '../../hooks';
 import { Pagination, PostCard, Search } from './components';
 import { PAGINATION_LIMIT } from '../../constants';
-import { debounce, getLastPageFromLinks } from './utils';
+import { debounce } from './utils';
+import styled from 'styled-components';
+import { request } from '../../utils/request';
 
 const MainContainer = ({ className }) => {
 	const [posts, setPosts] = useState([]);
@@ -11,17 +11,16 @@ const MainContainer = ({ className }) => {
 	const [lastPage, setLastPage] = useState(1);
 	const [searchPhrase, setSearchPhrase] = useState('');
 	const [shouldSearch, setShouldSearch] = useState(false);
-	const requestServer = useServerRequest();
 
 	useEffect(() => {
-		requestServer('fetchPosts', searchPhrase, page, PAGINATION_LIMIT).then(
-			({ res: { posts, links } }) => {
-				setPosts(posts);
-				setLastPage(getLastPageFromLinks(links));
-			},
-		);
+		request(
+			`/posts?search=${searchPhrase}&page=${page}&limit=${PAGINATION_LIMIT}`,
+		).then(({ data: { posts, lastPage } }) => {
+			setPosts(posts);
+			setLastPage(lastPage);
+		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [requestServer, page, shouldSearch]);
+	}, [page, shouldSearch]);
 
 	const startDelayedSearch = useMemo(() => debounce(setShouldSearch, 2000), []);
 

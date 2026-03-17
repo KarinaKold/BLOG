@@ -1,15 +1,14 @@
 import { Link, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import styled from 'styled-components';
 import { Button, Icon } from '../../../../components';
 import { ROLE } from '../../../../constants';
 import {
 	selectUserLogin,
 	selectUserRole,
-	selectUserSession,
 } from '../../../../selectors';
 import { logout } from '../../../../actions';
 import { checkAccess } from '../../../../utils';
+import styled from 'styled-components';
 
 const RightAligned = styled.div`
 	display: flex;
@@ -27,10 +26,9 @@ const ControlPanelContainer = ({ className }) => {
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
-	const session = useSelector(selectUserSession);
 
 	const onLogout = () => {
-		dispatch(logout(session));
+		dispatch(logout());
 		sessionStorage.removeItem('userData');
 	};
 
