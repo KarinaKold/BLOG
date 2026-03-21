@@ -38,7 +38,7 @@ const UsersContainer = ({ className }) => {
 			return;
 		}
 
-		request(`/users/${userId}`, 'DELETE').then(() => {
+		request(`/api/users/${userId}`, 'DELETE').then(() => {
 			setShouldUpdateUserList(!shouldUpdateUserList);
 		});
 	};
