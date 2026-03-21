@@ -18,6 +18,7 @@ const MainContainer = ({ className }) => {
 		).then(({ data: { posts, lastPage } }) => {
 			setPosts(posts);
 			setLastPage(lastPage);
+			console.log(posts);
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [page, shouldSearch]);
@@ -35,18 +36,16 @@ const MainContainer = ({ className }) => {
 				<Search searchPhrase={searchPhrase} onChange={onSearch} />
 				{posts.length ? (
 					<div className="post-list">
-						{posts.map(
-							({ id, title, imageUrl, publishedAt, commentsCount }) => (
-								<PostCard
-									key={id}
-									id={id}
-									title={title}
-									imageUrl={imageUrl}
-									publishedAt={publishedAt}
-									commentsCount={commentsCount}
-								/>
-							),
-						)}
+						{posts.map(({ id, title, imageUrl, publishedAt, comments }) => (
+							<PostCard
+								key={id}
+								id={id}
+								title={title}
+								imageUrl={imageUrl}
+								publishedAt={publishedAt}
+								commentsCount={comments.length}
+							/>
+						))}
 					</div>
 				) : (
 					<div className="no-posts-found">Статьи не найдены</div>
