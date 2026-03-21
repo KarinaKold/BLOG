@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Icon, Input } from '../../../../components';
-import { SpecialPanel } from '../special-panel/special-panel';
+import { SpecialPanel } from '../special-panel/SpecialPanel';
 import { savePostAsync } from '../../../../actions';
-import { sanizeContent } from './utils';
+import { sanitizeContent } from './utils';
 import styled from 'styled-components';
 import { PROP_TYPE } from '../../../../constants';
 
@@ -25,7 +25,7 @@ const PostFormContainer = ({
 	const navigate = useNavigate();
 
 	const onSave = () => {
-		const newContent = sanizeContent(contentRef.current.innerHTML);
+		const newContent = sanitizeContent(contentRef.current.innerHTML);
 
 		dispatch(
 			savePostAsync(id, {

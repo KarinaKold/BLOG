@@ -4,8 +4,8 @@ import { Routes, Route } from 'react-router';
 import { Header, Footer, Modal, Error } from './components';
 import { Authorization, Main, Post, Registration, Users } from './pages';
 import { setUser } from './actions';
-import styled from 'styled-components';
 import { ERROR } from './constants';
+import styled from 'styled-components';
 
 const AppColumn = styled.div`
 	display: flex;
@@ -34,7 +34,12 @@ export const Blog = () => {
 
 		const currentUserData = JSON.parse(currentUserDataJSON);
 
-		dispatch(setUser({ ...currentUserData, roleId: Number(currentUserData.roleId) }));
+		dispatch(
+			setUser({
+				...currentUserData,
+				roleId: Number(currentUserData.roleId),
+			}),
+		);
 	}, [dispatch]);
 
 	return (

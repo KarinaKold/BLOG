@@ -8,7 +8,7 @@ import { AuthFormError, Button, H2, Input } from '../../components';
 import { setUser } from '../../actions';
 import { selectUserRole } from '../../selectors';
 import { ROLE } from '../../constants';
-import { useResetForm } from '../../hooks/use-reset-form';
+import { useResetForm } from '../../hooks';
 import styled from 'styled-components';
 import { request } from '../../utils/request';
 
