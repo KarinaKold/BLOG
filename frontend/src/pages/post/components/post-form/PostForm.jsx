@@ -12,12 +12,12 @@ const PostFormContainer = ({
 	className,
 	post: { id, title, imageUrl, content, publishedAt },
 }) => {
-	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
+	const [imageFile, setImageFile] = useState(imageUrl);
 	const [titleValue, setTitleValue] = useState(title);
 	const contentRef = useRef(null);
 
 	useLayoutEffect(() => {
-		setImageUrlValue(imageUrl);
+		setImageFile(imageUrl);
 		setTitleValue(title);
 	}, [imageUrl, title]);
 
@@ -29,21 +29,27 @@ const PostFormContainer = ({
 
 		dispatch(
 			savePostAsync(id, {
-				imageUrl: imageUrlValue,
+				imageUrl: imageFile,
 				title: titleValue,
 				content: newContent,
 			}),
 		).then(({ id }) => navigate(`/post/${id}`));
 	};
 
-	const onImageChange = ({ target }) => setImageUrlValue(target.value);
+	// const onImageChange = ({ target }) => setImageFile(target.value);
+	const onImageChange = ({ target }) => {
+		const file = target.files[0];
+		setImageFile(file);
+	};
 	const onTitleChange = ({ target }) => setTitleValue(target.value);
 
 	return (
 		<div className={className}>
 			<Input
-				value={imageUrlValue}
+				type="file"
 				placeholder="Изображение..."
+				accept="image/*"
+				encType="multipart/form-data"
 				onChange={onImageChange}
 			/>
 			<Input
